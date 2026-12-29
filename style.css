@@ -1686,6 +1686,14 @@ footer {
     box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
 }
 
+.dark-mode input:-webkit-autofill,
+.dark-mode input:-webkit-autofill:hover,
+.dark-mode input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
+    -webkit-text-fill-color: #f8fafc !important;
+    caret-color: #f8fafc;
+}
+
 /* Responsive Design for All Screen Sizes */
 @media (max-width: 1024px) {
     .container { padding: 24px; }

@@ -136,50 +136,21 @@ function toggleFaq(button) {
     }
 }
 
-// Contact Form Submission (FormSubmit AJAX)
+// Contact Form Status on Redirect (FormSubmit)
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
 
+if (formStatus && window.location.search.includes('sent=true')) {
+    formStatus.className = 'form-status success';
+    formStatus.textContent = 'Thank you! Your message has been sent successfully.';
+}
+
 if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
+    contactForm.addEventListener('submit', () => {
         const submitBtn = contactForm.querySelector('button[type="submit"]');
-        const originalText = submitBtn.innerHTML;
-
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-        formStatus.className = 'form-status';
-        formStatus.textContent = '';
-
-        try {
-            const response = await fetch('https://formsubmit.co/ajax/avishkaumayanga1@gmail.com', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    Accept: 'application/json',
-                },
-                body: JSON.stringify({
-                    name: contactForm.name.value,
-                    email: contactForm.email.value,
-                    service: contactForm.service ? contactForm.service.value : 'General Inquiry',
-                    message: contactForm.message.value,
-                    _subject: 'New Portfolio Contact Message!',
-                }),
-            });
-
-            if (response.ok) {
-                formStatus.className = 'form-status success';
-                formStatus.textContent = 'Thank you! Your message has been sent successfully.';
-                contactForm.reset();
-            } else {
-                throw new Error('Submission failed');
-            }
-        } catch (err) {
-            formStatus.className = 'form-status error';
-            formStatus.textContent = 'Could not send via form right now. Please email or WhatsApp directly.';
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalText;
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
         }
     });
 }
