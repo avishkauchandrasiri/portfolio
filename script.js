@@ -136,21 +136,49 @@ function toggleFaq(button) {
     }
 }
 
-// Contact Form Status on Redirect (FormSubmit)
+// Contact Form Submission (Formspree AJAX)
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
 
-if (formStatus && window.location.search.includes('sent=true')) {
-    formStatus.className = 'form-status success';
-    formStatus.textContent = 'Thank you! Your message has been sent successfully.';
-}
-
 if (contactForm) {
-    contactForm.addEventListener('submit', () => {
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
         const submitBtn = contactForm.querySelector('button[type="submit"]');
-        if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        const originalText = submitBtn.innerHTML;
+        const actionUrl = contactForm.getAttribute('action');
+
+        if (!actionUrl || actionUrl.includes('YOUR_FORMSPREE_ID')) {
+            formStatus.className = 'form-status error';
+            formStatus.textContent = 'Formspree Form ID is not set yet. Please add your Formspree endpoint URL.';
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        formStatus.className = 'form-status';
+        formStatus.textContent = '';
+
+        try {
+            const response = await fetch(actionUrl, {
+                method: 'POST',
+                headers: { Accept: 'application/json' },
+                body: new FormData(contactForm),
+            });
+
+            if (response.ok) {
+                formStatus.className = 'form-status success';
+                formStatus.textContent = 'Thank you! Your message has been sent successfully.';
+                contactForm.reset();
+            } else {
+                const data = await response.json().catch(() => ({}));
+                throw new Error(data.error || 'Submission failed');
+            }
+        } catch (err) {
+            formStatus.className = 'form-status error';
+            formStatus.textContent = 'Could not send via form right now. Please email or WhatsApp directly.';
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
         }
     });
 }
