@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Avishka U Chandrasiri</title>
+    <meta name="description" content="About Avishka U Chandrasiri - Management & IT Undergraduate, Web Developer & Digital Marketer">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b2459'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='52' font-family='Arial' font-weight='bold'>A</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="loading" id="loading">
+        <div class="loader"></div>
+    </div>
+
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <div class="container">
+        <nav>
+            <div class="menu-icon" onclick="toggleMenu()" aria-label="Toggle menu">☰</div>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="about.html" class="active"><i class="fas fa-user"></i> About</a>
+                <a href="education.html"><i class="fas fa-graduation-cap"></i> Education</a>
+                <a href="skills.html"><i class="fas fa-code"></i> Skills</a>
+                <a href="projects.html"><i class="fas fa-project-diagram"></i> Projects</a>
+                <a href="services.html"><i class="fas fa-cogs"></i> Services</a>
+                <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            </div>
+            <button id="darkToggle" onclick="toggleDarkMode()" class="dark-toggle" aria-label="Toggle dark mode">
+                <i class="fas fa-moon"></i> Dark Mode
+            </button>
+        </nav>
+
+        <main>
+            <section id="about" class="reveal">
+                <h2><i class="fas fa-user-circle"></i> About Me</h2>
+                <p class="section-subtitle">Combining management thinking with hands-on software engineering and digital strategy.</p>
+
+                <div class="about-grid">
+                    <div class="about-card">
+                        <p>
+                            I am <strong>Avishka U Chandrasiri</strong>, a Management &amp; IT undergraduate at the South Eastern University of Sri Lanka and a Certified Software Developer trainee at iCET, Panadura.
+                        </p>
+                        <p style="margin-top: 14px;">
+                            I specialize in building responsive business websites, tourism platforms, and web-based POS systems, while also helping brands grow through targeted Facebook Ads and creative design. Alongside development, I teach ICT and guide students in practical computing.
+                        </p>
+                    </div>
+
+                    <ul class="info-list">
+                        <li><i class="fas fa-map-marker-alt"></i> <strong>Location:</strong> Sri Lanka</li>
+                        <li><i class="fas fa-university"></i> <strong>Degree:</strong> B.Sc. Management &amp; IT (SEUSL)</li>
+                        <li><i class="fas fa-language"></i> <strong>Languages:</strong> Sinhala &amp; English</li>
+                        <li><i class="fas fa-briefcase"></i> <strong>Availability:</strong> Freelance &amp; Full-Time</li>
+                        <li><i class="fas fa-chalkboard-teacher"></i> <strong>Role:</strong> Developer &amp; ICT Tutor</li>
+                    </ul>
+                </div>
+
+                <h2><i class="fas fa-compass"></i> What I Do</h2>
+                <div class="strengths-grid">
+                    <div class="strength-card">
+                        <i class="fas fa-laptop-code"></i>
+                        <h3>Web Development</h3>
+                        <p>Clean, mobile-friendly websites for tourism, wellness, and modern businesses.</p>
+                    </div>
+                    <div class="strength-card">
+                        <i class="fas fa-cash-register"></i>
+                        <h3>POS &amp; Business Apps</h3>
+                        <p>Practical Point of Sale and Java/SQL systems tailored to real business workflows.</p>
+                    </div>
+                    <div class="strength-card">
+                        <i class="fas fa-bullhorn"></i>
+                        <h3>Digital Marketing</h3>
+                        <p>Targeted Facebook Ad campaigns, brand visuals, and audience engagement.</p>
+                    </div>
+                    <div class="strength-card">
+                        <i class="fas fa-user-graduate"></i>
+                        <h3>ICT Tutoring</h3>
+                        <p>Helping students master programming fundamentals, databases, and IT concepts.</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 32px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <a href="projects.html" class="btn"><i class="fas fa-project-diagram"></i> Explore My Projects</a>
+                    <a href="resume.pdf" download class="btn"><i class="fas fa-download"></i> Download CV</a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="social-links">
+                <a href="https://github.com/avishkauchandrasiri" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/avishka-u-chandrasiri/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/avishka_u_chandrasiri" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p>&copy; 2026 Avishka U Chandrasiri. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <button id="topBtn" onclick="scrollToTop()" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+    <a href="https://wa.me/94756724788" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Ignore large video recordings (GitHub 100MB limit)
+*.mp4
+
+# Ignore OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/

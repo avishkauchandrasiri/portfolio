@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Avishka U Chandrasiri</title>
+    <meta name="description" content="Live web applications, POS systems, and Java backend projects by Avishka U Chandrasiri">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b2459'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='52' font-family='Arial' font-weight='bold'>A</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="loading" id="loading">
+        <div class="loader"></div>
+    </div>
+
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <div class="container">
+        <nav>
+            <div class="menu-icon" onclick="toggleMenu()" aria-label="Toggle menu">☰</div>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="about.html"><i class="fas fa-user"></i> About</a>
+                <a href="education.html"><i class="fas fa-graduation-cap"></i> Education</a>
+                <a href="skills.html"><i class="fas fa-code"></i> Skills</a>
+                <a href="projects.html" class="active"><i class="fas fa-project-diagram"></i> Projects</a>
+                <a href="services.html"><i class="fas fa-cogs"></i> Services</a>
+                <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            </div>
+            <button id="darkToggle" onclick="toggleDarkMode()" class="dark-toggle" aria-label="Toggle dark mode">
+                <i class="fas fa-moon"></i> Dark Mode
+            </button>
+        </nav>
+
+        <main>
+            <section id="projects" class="reveal">
+                <h2><i class="fas fa-project-diagram"></i> My Projects</h2>
+                <p class="section-subtitle">Explore my live client websites, POS web applications, and Java backend systems.</p>
+
+                <!-- Category Filter Bar -->
+                <div class="filter-bar">
+                    <button class="filter-btn active" onclick="filterProjects('all', this)">All Projects</button>
+                    <button class="filter-btn" onclick="filterProjects('web', this)">Web &amp; Tourism</button>
+                    <button class="filter-btn" onclick="filterProjects('pos', this)">POS &amp; Systems</button>
+                    <button class="filter-btn" onclick="filterProjects('backend', this)">Java Backend</button>
+                </div>
+
+                <div class="projects">
+                    <div class="project-card" data-category="web">
+                        <div class="project-thumb thumb-travel-1">
+                            <i class="fas fa-plane-departure"></i>
+                            <span>kcstours.com</span>
+                        </div>
+                        <div>
+                            <h3>KCS Tours</h3>
+                            <p>Responsive tour and travel booking website showcasing Sri Lanka holiday packages and itineraries.</p>
+                            <ul class="project-features">
+                                <li><i class="fas fa-check"></i> Mobile-friendly package showcase</li>
+                                <li><i class="fas fa-check"></i> Direct customer inquiry flow</li>
+                            </ul>
+                            <div class="project-tags">
+                                <span>Web Design</span>
+                                <span>Tourism</span>
+                                <span>Responsive</span>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="https://kcstours.com/" target="_blank" rel="noopener noreferrer" class="btn"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-category="web">
+                        <div class="project-thumb thumb-wellness">
+                            <i class="fas fa-spa"></i>
+                            <span>ayurnarituals.com</span>
+                        </div>
+                        <div>
+                            <h3>Ayur Na Rituals</h3>
+                            <p>Modern Ayurveda and wellness brand website highlighting holistic rituals, treatments, and services.</p>
+                            <ul class="project-features">
+                                <li><i class="fas fa-check"></i> Clean wellness brand aesthetics</li>
+                                <li><i class="fas fa-check"></i> Treatment &amp; ritual catalog</li>
+                            </ul>
+                            <div class="project-tags">
+                                <span>Wellness</span>
+                                <span>Modern UI</span>
+                                <span>Brand Site</span>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="https://ayurnarituals.com/new/" target="_blank" rel="noopener noreferrer" class="btn"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-category="web">
+                        <div class="project-thumb thumb-travel-2">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <span>travelwithsrilanka.com</span>
+                        </div>
+                        <div>
+                            <h3>Travel With Sri Lanka</h3>
+                            <p>Destination guide and tour platform built for international travelers exploring Sri Lanka.</p>
+                            <ul class="project-features">
+                                <li><i class="fas fa-check"></i> Destination &amp; tour highlights</li>
+                                <li><i class="fas fa-check"></i> SEO-structured travel pages</li>
+                            </ul>
+                            <div class="project-tags">
+                                <span>Travel Platform</span>
+                                <span>SEO</span>
+                                <span>UI/UX</span>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="https://travelwithsrilanka.com/" target="_blank" rel="noopener noreferrer" class="btn"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-category="web">
+                        <div class="project-thumb thumb-travel-3">
+                            <i class="fas fa-compass"></i>
+                            <span>fulusutours.com</span>
+                        </div>
+                        <div>
+                            <h3>Fulusu Tours</h3>
+                            <p>Custom tour operator website featuring curated travel experiences and gallery highlights.</p>
+                            <ul class="project-features">
+                                <li><i class="fas fa-check"></i> Custom tour itineraries</li>
+                                <li><i class="fas fa-check"></i> Fast mobile navigation</li>
+                            </ul>
+                            <div class="project-tags">
+                                <span>Tourism</span>
+                                <span>Frontend</span>
+                                <span>Mobile Ready</span>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="https://www.fulusutours.com/" target="_blank" rel="noopener noreferrer" class="btn"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-category="pos">
+                        <div class="project-thumb thumb-pos">
+                            <i class="fas fa-cash-register"></i>
+                            <span>BodyBoss POS</span>
+                        </div>
+                        <div>
+                            <h3>BodyBoss POS System</h3>
+                            <p>Web-based Point of Sale (POS) &amp; management system for daily business operations.</p>
+                            <ul class="project-features">
+                                <li><i class="fas fa-check"></i> Secure user login &amp; roles</li>
+                                <li><i class="fas fa-check"></i> Billing &amp; inventory management</li>
+                            </ul>
+                            <div class="project-tags">
+                                <span>POS System</span>
+                                <span>Web App</span>
+                                <span>Auth &amp; Billing</span>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="https://bodyboss.perfectsolutioninternational.com/login" target="_blank" rel="noopener noreferrer" class="btn"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-category="web">
+                        <div class="project-thumb">
+                            <img src="project1.jpg" alt="Personal Portfolio">
+                        </div>
+                        <div>
+                            <h3>Personal Portfolio</h3>
+                            <p>Multi-page portfolio featuring 3D interactive cards, persistent dark mode, and contact form.</p>
+                            <ul class="project-features">
+                                <li><i class="fas fa-check"></i> Uiverse 3D CSS tracker cards</li>
+                                <li><i class="fas fa-check"></i> Multi-page responsive layout</li>
+                            </ul>
+                            <div class="project-tags">
+                                <span>HTML5</span>
+                                <span>CSS3</span>
+                                <span>JavaScript</span>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="https://github.com/avishkauchandrasiri" target="_blank" rel="noopener noreferrer" class="btn"><i class="fab fa-github"></i> GitHub Profile</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-category="backend">
+                        <div class="project-thumb thumb-java-1">
+                            <i class="fas fa-users-cog"></i>
+                            <span>Java MVC Backend</span>
+                        </div>
+                        <div>
+                            <h3>User Registration System</h3>
+                            <p>Robust Java backend emphasizing clean MVC architecture and business validation workflows.</p>
+                            <ul class="project-features">
+                                <li><i class="fas fa-check"></i> Clean MVC separation</li>
+                                <li><i class="fas fa-check"></i> Secure data validation</li>
+                            </ul>
+                            <div class="project-tags">
+                                <span>Java</span>
+                                <span>MVC</span>
+                                <span>Backend</span>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="https://github.com/avishkauchandrasiri/User-Registration-System-Java" target="_blank" rel="noopener noreferrer" class="btn"><i class="fab fa-github"></i> View Code</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-category="backend">
+                        <div class="project-thumb thumb-java-2">
+                            <i class="fas fa-sitemap"></i>
+                            <span>Java State Pattern</span>
+                        </div>
+                        <div>
+                            <h3>Taxpayer State Management</h3>
+                            <p>Advanced Java state machine using the State Pattern to manage complex lifecycle states.</p>
+                            <ul class="project-features">
+                                <li><i class="fas fa-check"></i> State Design Pattern</li>
+                                <li><i class="fas fa-check"></i> Modular OOP structure</li>
+                            </ul>
+                            <div class="project-tags">
+                                <span>Java</span>
+                                <span>Design Patterns</span>
+                                <span>OOP</span>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="https://github.com/avishkauchandrasiri/2.-Taxpayer-Registration-State-Management-System" target="_blank" rel="noopener noreferrer" class="btn"><i class="fab fa-github"></i> View Code</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="reveal">
+                <h2><i class="fab fa-github"></i> GitHub Statistics</h2>
+                <p class="section-subtitle">Live profile overview and top languages from my GitHub repositories.</p>
+                <div id="githubStats" class="github-stats-wrapper">
+                    <div class="github-stat-cards">
+                        <div class="stat-card">
+                            <i class="fas fa-folder-open"></i>
+                            <h3 id="ghRepos">--</h3>
+                            <p>Public Repositories</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-star"></i>
+                            <h3 id="ghStars">--</h3>
+                            <p>Total Stars</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <h3 id="ghFollowers">--</h3>
+                            <p>Followers</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-code-branch"></i>
+                            <h3 id="ghFollowing">--</h3>
+                            <p>Following</p>
+                        </div>
+                    </div>
+                    <div class="github-langs-card">
+                        <h3><i class="fas fa-code"></i> Top Languages</h3>
+                        <div id="ghLangs" class="tech-strip">
+                            <span class="tech-pill">Loading languages...</span>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 22px;">
+                        <a href="https://github.com/avishkauchandrasiri" target="_blank" rel="noopener noreferrer" class="btn">
+                            <i class="fab fa-github"></i> Visit GitHub Profile
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="social-links">
+                <a href="https://github.com/avishkauchandrasiri" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/avishka-u-chandrasiri/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/avishka_u_chandrasiri" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p>&copy; 2026 Avishka U Chandrasiri. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <button id="topBtn" onclick="scrollToTop()" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+    <a href="https://wa.me/94756724788" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <script src="script.js"></script>
+</body>
+</html>
